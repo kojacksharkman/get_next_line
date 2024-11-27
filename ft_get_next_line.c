@@ -99,7 +99,7 @@ int main()
 	char *line;
 	int	lines = 1;
 	int fd = open("OOO.txt", O_RDWR | O_CREAT);
-	while(line = ft_get_next_line(fd))
+	while((line = ft_get_next_line(fd)))
 	{
 		printf("%d -> %s\n", lines++, line);
 	}
