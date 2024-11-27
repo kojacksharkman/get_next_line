@@ -2,27 +2,31 @@
 # define GET_NEXT_LINE_H
 
 # ifndef BUFFER_SIZE
-# define BUFFER_SIZE
+# define BUFFER_SIZE 1024
 # endif
 
-# include <fcntl.h>
-# include <stdlib.h>
 # include <unistd.h>
+# include <stdlib.h>
+# include <fcntl.h>
 
 typedef struct s_list
 {
-	char			*content;
-	struct s_list	*next;
-}				t_list;
+    char            *content;
+    struct s_list   *next;
+}                   t_list;
 
-int		get_nline(t_list *list);
-t_list	*ft_getlastnode(t_list *list);
-char	*get_line(t_list *list);
-void	copy_str(t_list *list, char *str);
-int		ft_lenton(t_list *list);
-void	ft_prepare(t_list **list);
-char	*ft_get_next_line(int fd);
-void	ft_free(t_list **list, t_list *clean_node, char *buf);
-void	create_list(t_list **list, int fd);
+// main functions
+char    *get_line(t_list *lst);
+char    *get_next_line(int fd);
+void    ft_creat(t_list **lst, int fd);
+void    ft_link(t_list **lst, char *buf);
+void    ft_prepare(t_list **lst);
+
+// utils
+t_list  *lastnode(t_list *lst);
+int     ft_getn(t_list *lst);
+int     lenton(t_list *lst);
+void    copy_str(t_list *lst, char *buf);
+void    ft_free(t_list **lst,char *buf, t_list *node);
 
 #endif
