@@ -1,6 +1,6 @@
 #include "get_next_line_bonus.h"
 
-static int ft_getn(t_list *lst)
+int ft_getn(t_list *lst)
 {
     int i;
 
@@ -20,7 +20,7 @@ static int ft_getn(t_list *lst)
     return (0);
 }
 
-static t_list  *lastnode(t_list *lst)
+t_list  *lastnode(t_list *lst)
 {
     if (lst == NULL)
         return (NULL);
@@ -31,7 +31,7 @@ static t_list  *lastnode(t_list *lst)
     return (lst);
 }
 
-static int lenton(t_list *lst)
+int lenton(t_list *lst)
 {
     int len;
     int i;
@@ -55,7 +55,7 @@ static int lenton(t_list *lst)
     return (len);
 }
 
-static void    copy_str(t_list *lst, char *buf)
+void    copy_str(t_list *lst, char *buf)
 {
     int i;
     int u;
@@ -79,7 +79,7 @@ static void    copy_str(t_list *lst, char *buf)
     buf[u] = '\0';
 }
 
-static void    ft_free(t_list **lst, char *buf, t_list *node)
+void    ft_free(t_list **lst, char *buf, t_list *node)
 {
     t_list  *temp;
 

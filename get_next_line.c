@@ -85,7 +85,7 @@ char    *ft_get_next_line(int fd)
     static t_list   *lst;
     char            *buf;
 
-    lst = NULL;
+    //lst = NULL;
     if ((fd < 0) || BUFFER_SIZE <= 0 || (read(fd, &buf, 0) < 0))
         return (NULL);
     ft_creat(&lst, fd); // part 1

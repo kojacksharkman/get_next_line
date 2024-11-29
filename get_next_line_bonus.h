@@ -15,12 +15,8 @@ typedef struct s_list
     struct s_list   *next;
 }                   t_list;
 
-// main functions
-char    *get_line(t_list *lst);
+// main function
 char    *get_next_line_bonus(int fd);
-void    ft_creat(t_list **lst, int fd);
-void    ft_link(t_list **lst, char *buf);
-void    ft_prepare(t_list **lst);
 
 // utils
 t_list  *lastnode(t_list *lst);
