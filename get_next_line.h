@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.h                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hoel-mos <hoel-mos <marvin@42.fr>>         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/12/01 15:18:09 by hoel-mos          #+#    #+#             */
+/*   Updated: 2024/12/01 15:20:48 by hoel-mos         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
 # ifndef BUFFER_SIZE
-# define BUFFER_SIZE 1024
+#  define BUFFER_SIZE 1024
 # endif
 
 # include <unistd.h>
@@ -11,22 +23,18 @@
 
 typedef struct s_list
 {
-    char            *content;
-    struct s_list   *next;
-}                   t_list;
+	char			*content;
+	struct s_list	*next;
+}					t_list;
 
 // main functions
-char    *get_line(t_list *lst);
-char    *get_next_line(int fd);
-void    ft_creat(t_list **lst, int fd);
-void    ft_link(t_list **lst, char *buf);
-void    ft_prepare(t_list **lst);
+char	*get_next_line(int fd);
 
 // utils
-t_list  *lastnode(t_list *lst);
-int     ft_getn(t_list *lst);
-int     lenton(t_list *lst);
-void    copy_str(t_list *lst, char *buf);
-void    ft_free(t_list **lst,char *buf, t_list *node);
+t_list	*lastnode(t_list *lst);
+int		ft_getn(t_list *lst);
+int		lenton(t_list *lst);
+void	copy_str(t_list *lst, char *buf);
+void	ft_free(t_list **lst, char *buf, t_list *node);
 
 #endif
