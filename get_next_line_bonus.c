@@ -98,7 +98,7 @@ char	*get_next_line_bonus(int fd)
 
 	if ((fd < 0) || BUFFER_SIZE <= 0 || (read(fd, &buf, 0) < 0))
 		return (NULL);
-	ft_creat(&lst[fd], fd);
+	ft_creat(lst, fd);
 	if (lst[fd] == NULL)
 		return (NULL);
 	buf = get_line(lst[fd]);
