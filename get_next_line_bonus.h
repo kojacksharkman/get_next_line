@@ -20,6 +20,7 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <fcntl.h>
+# include <stdio.h>
 
 typedef struct s_list
 {
@@ -31,10 +32,10 @@ typedef struct s_list
 char	*get_next_line_bonus(int fd);
 
 // utils
-t_list	*lastnode(t_list *lst);
-int		ft_getn(t_list *lst);
-int		lenton(t_list *lst);
+t_list	*get_last_node(t_list *lst);
+int		get_n(t_list *lst);
+int		len_to_n(t_list *lst);
 void	copy_str(t_list *lst, char *buf);
-void	ft_free(t_list **lst, char *buf, t_list *node);
+void	ft_free(t_list *node, char *buf, t_list **lst);
 
 #endif

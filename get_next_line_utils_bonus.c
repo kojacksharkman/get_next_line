@@ -11,7 +11,59 @@
 /* ************************************************************************** */
 #include "get_next_line_bonus.h"
 
-int	ft_getn(t_list *lst)
+void	copy_str(t_list *lst, char *str)
+{
+	int	i;
+	int	u;
+
+	if (NULL == lst)
+		return ;
+	u = 0;
+	while (lst)
+	{
+		i = 0;
+		while (lst->content[i])
+		{
+			if (lst->content[i] == '\n')
+			{
+				str[u++] = '\n';
+				str[u] = '\0';
+				return ;
+			}
+			str[u++] = lst->content[i++];
+		}
+		lst = lst->next;
+	}
+	str[u] = '\0';
+}
+
+int	len_to_n(t_list *lst)
+{
+	int	i;
+	int	len;
+
+	if (lst == NULL)
+		return (0);
+	len = 0;
+	while (lst)
+	{
+		i = 0;
+		while (lst->content[i])
+		{
+			if (lst->content[i] == '\n')
+			{
+				++len;
+				return (len);
+			}
+			++i;
+			++len;
+		}
+		lst = lst->next;
+	}
+	return (len);
+}
+
+int	get_n(t_list *lst)
 {
 	int	i;
 
@@ -20,7 +72,7 @@ int	ft_getn(t_list *lst)
 	while (lst)
 	{
 		i = 0;
-		while (lst->content[i])
+		while (lst->content[i] && i < BUFFER_SIZE)
 		{
 			if (lst->content[i] == '\n')
 				return (1);
@@ -31,7 +83,7 @@ int	ft_getn(t_list *lst)
 	return (0);
 }
 
-t_list	*lastnode(t_list *lst)
+t_list	*get_last_node(t_list *lst)
 {
 	if (lst == NULL)
 		return (NULL);
@@ -42,72 +94,22 @@ t_list	*lastnode(t_list *lst)
 	return (lst);
 }
 
-int	lenton(t_list *lst)
+void	ft_free(t_list *node, char *buf, t_list **lst)
 {
-	int	len;
-	int	i;
-
-	len = 0;
-	while (lst)
-	{
-		i = 0;
-		while (lst->content[i])
-		{
-			if (lst->content[i] == '\n')
-			{
-				len++;
-				return (len);
-			}
-			i++;
-			len++;
-		}
-		lst = lst->next;
-	}
-	return (len);
-}
-
-void	copy_str(t_list *lst, char *buf)
-{
-	int	i;
-	int	u;
-
-	u = 0;
-	while (lst)
-	{
-		i = 0;
-		while (lst->content[i])
-		{
-			if (lst->content[i] == '\n')
-			{
-				buf[u++] = '\n';
-				buf[u] = '\0';
-				return ;
-			}
-			buf[u++] = lst->content[i++];
-		}
-		lst = lst->next;
-	}
-	buf[u] = '\0';
-}
-
-void	ft_free(t_list **lst, char *buf, t_list *node)
-{
-	t_list	*temp;
+	t_list	*tmp;
 
 	if (*lst == NULL)
 		return ;
 	while (*lst)
 	{
-		temp = (*lst)->next;
+		tmp = (*lst)->next;
 		free((*lst)->content);
 		free(*lst);
-		*lst = temp;
+		*lst = tmp;
 	}
 	*lst = NULL;
 	if (node->content[0])
-	{
 		*lst = node;
-	}
 	else
 	{
 		free(buf);

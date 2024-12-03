@@ -104,7 +104,7 @@ void	ft_free(t_list **lst, char *buf, t_list *node)
 		*lst = temp;
 	}
 	*lst = NULL;
-	if (node->content[0])
+	if (node != NULL && node->content != NULL && node->content[0] != '\0')
 	{
 		*lst = node;
 	}

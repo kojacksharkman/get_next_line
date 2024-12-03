@@ -91,7 +91,7 @@ static void	ft_creat(t_list **lst, int fd)
 	}
 }
 
-char	*ft_get_next_line(int fd)
+char	*get_next_line(int fd)
 {
 	static t_list	*lst;
 	char			*buf;
