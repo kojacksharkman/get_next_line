@@ -81,7 +81,7 @@ static void	ft_creat(t_list **lst, int fd)
 		if (!buf)
 			return ;
 		nbytes = read(fd, buf, BUFFER_SIZE);
-		if (nbytes < 0)
+		if (nbytes <= 0)
 		{
 			free(buf);
 			return ;
@@ -96,7 +96,7 @@ char	*get_next_line_bonus(int fd)
 	static t_list	*lst[1024];
 	char			*buf;
 
-	if ((fd < 0) || fd > 1024 || BUFFER_SIZE <= 0 || read(fd, &buf, 0) < 0)
+	if ((fd < 0) || fd >= 1024 || BUFFER_SIZE <= 0 || read(fd, &buf, 0) < 0)
 		return (NULL);
 	ft_creat(lst, fd);
 	if (lst[fd] == NULL)
@@ -105,37 +105,3 @@ char	*get_next_line_bonus(int fd)
 	ft_prepare(&lst[fd]);
 	return (buf);
 }
-
-#include <stdio.h>
-int main()
-{
-	int fd = open("OOO.txt", O_RDWR | O_CREAT);
-	int fd1 = open("OO1.txt", O_RDWR | O_CREAT);
-	int fd2 = open("OO2.txt", O_RDWR | O_CREAT);
-	int len = 1;
-	char	*o;
-	char *d;
-	char *f;
-
-	printf("------------file 1-----------\n");
-	while(((o = get_next_line_bonus(fd)) != NULL))
-	{
-		printf("%d -> %s\n", len++, o);
-	}
-	len = 1;
-	printf("---------------file2----------\n");
-	while(((d = get_next_line_bonus(fd1)) != NULL))
-	{
-		printf("%d -> %s\n", len++, d);
-	}
-	printf("------------file3-------------\n");
-	len = 1;
-	while(((f = get_next_line_bonus(fd2)) != NULL))
-	{
-		printf("%d -> %s\n", len++, f);
-	}
-	close(fd);
-	close(fd1);
-	close(fd2);
-}
-
